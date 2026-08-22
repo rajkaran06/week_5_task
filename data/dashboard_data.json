@@ -1,0 +1,315 @@
+{
+  "projectInfo": {
+    "title": "NovaPulse Analytics",
+    "version": "2.4.0",
+    "lastUpdated": "2026-08-22T10:30:00Z",
+    "currency": "USD"
+  },
+  "kpis": [
+    {
+      "id": "revenue",
+      "title": "Total Revenue",
+      "value": 128450,
+      "prefix": "$",
+      "suffix": "",
+      "change": 14.8,
+      "changeType": "positive",
+      "period": "vs last month",
+      "sparkline": [65, 78, 70, 85, 92, 88, 110, 128],
+      "icon": "dollar-sign"
+    },
+    {
+      "id": "activeUsers",
+      "title": "Active Users",
+      "value": 24890,
+      "prefix": "",
+      "suffix": "",
+      "change": 8.4,
+      "changeType": "positive",
+      "period": "vs last month",
+      "sparkline": [18, 19, 21, 20, 22, 23, 24, 25],
+      "icon": "users"
+    },
+    {
+      "id": "conversionRate",
+      "title": "Conversion Rate",
+      "value": 3.65,
+      "prefix": "",
+      "suffix": "%",
+      "change": -0.42,
+      "changeType": "negative",
+      "period": "vs last month",
+      "sparkline": [4.1, 4.0, 3.9, 3.8, 3.7, 3.8, 3.6, 3.65],
+      "icon": "trending-up"
+    },
+    {
+      "id": "uptime",
+      "title": "System Uptime",
+      "value": 99.98,
+      "prefix": "",
+      "suffix": "%",
+      "change": 0.05,
+      "changeType": "positive",
+      "period": "SLA target: 99.9%",
+      "sparkline": [99.9, 99.92, 99.95, 99.91, 99.97, 99.99, 99.98, 99.98],
+      "icon": "server"
+    }
+  ],
+  "timeSeriesData": {
+    "7D": {
+      "labels": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+      "revenue": [12400, 14800, 13900, 18200, 21500, 19400, 28250],
+      "users": [2800, 3100, 2950, 3800, 4200, 3900, 4640],
+      "transactions": [320, 380, 350, 490, 580, 510, 680]
+    },
+    "30D": {
+      "labels": ["Week 1", "Week 2", "Week 3", "Week 4"],
+      "revenue": [28500, 34200, 31800, 33950],
+      "users": [6100, 7400, 6800, 8100],
+      "transactions": [780, 920, 860, 1020]
+    },
+    "90D": {
+      "labels": ["June", "July", "August"],
+      "revenue": [108000, 119500, 128450],
+      "users": [21200, 23100, 24890],
+      "transactions": [2900, 3250, 3580]
+    }
+  },
+  "categories": [
+    { "name": "Enterprise SaaS", "value": 45, "color": "#6366f1" },
+    { "name": "Pro Tier", "value": 28, "color": "#06b6d4" },
+    { "name": "API Add-ons", "value": 17, "color": "#10b981" },
+    { "name": "Consulting", "value": 10, "color": "#f59e0b" }
+  ],
+  "channels": [
+    { "channel": "Direct Search", "visitors": 14200, "conversions": 520 },
+    { "channel": "Referral / Affiliates", "visitors": 8900, "conversions": 380 },
+    { "channel": "Organic Social", "visitors": 6400, "conversions": 190 },
+    { "channel": "Paid Ads", "visitors": 5100, "conversions": 230 },
+    { "channel": "Email Campaigns", "visitors": 3800, "conversions": 210 }
+  ],
+  "activities": [
+    {
+      "id": "act-1",
+      "user": "Elena Rostova",
+      "action": "upgraded to Enterprise Tier",
+      "time": "5 minutes ago",
+      "category": "subscription",
+      "status": "success"
+    },
+    {
+      "id": "act-2",
+      "user": "Marcus Vance",
+      "action": "generated API key bundle #982",
+      "time": "22 minutes ago",
+      "category": "security",
+      "status": "info"
+    },
+    {
+      "id": "act-3",
+      "user": "Sophia Chen",
+      "action": "triggered automated billing run",
+      "time": "1 hour ago",
+      "category": "billing",
+      "status": "success"
+    },
+    {
+      "id": "act-4",
+      "user": "DevOps Bot",
+      "action": "auto-scaled cluster nodes (us-east-1)",
+      "time": "2 hours ago",
+      "category": "system",
+      "status": "warning"
+    },
+    {
+      "id": "act-5",
+      "user": "Liam O'Connor",
+      "action": "renewed annual multi-seat license",
+      "time": "4 hours ago",
+      "category": "subscription",
+      "status": "success"
+    }
+  ],
+  "transactions": [
+    {
+      "id": "TXN-8091",
+      "customer": "Starlight Dynamics",
+      "contactEmail": "billing@starlightdynamics.io",
+      "plan": "Enterprise SaaS",
+      "amount": 4200.00,
+      "status": "Completed",
+      "date": "2026-08-22",
+      "paymentMethod": "Wire Transfer",
+      "region": "North America",
+      "avatar": "SD"
+    },
+    {
+      "id": "TXN-8090",
+      "customer": "Quantum Leap Labs",
+      "contactEmail": "accounts@quantumleap.tech",
+      "plan": "Pro Tier",
+      "amount": 890.00,
+      "status": "Completed",
+      "date": "2026-08-22",
+      "paymentMethod": "Credit Card (Visa •••• 4242)",
+      "region": "Europe",
+      "avatar": "QL"
+    },
+    {
+      "id": "TXN-8089",
+      "customer": "AeroGlobal Logistics",
+      "contactEmail": "finance@aeroglobal.com",
+      "plan": "Enterprise SaaS",
+      "amount": 5400.00,
+      "status": "Pending",
+      "date": "2026-08-21",
+      "paymentMethod": "ACH Direct Debit",
+      "region": "North America",
+      "avatar": "AG"
+    },
+    {
+      "id": "TXN-8088",
+      "customer": "Hyperion AI Solutions",
+      "contactEmail": "billing@hyperion-ai.org",
+      "plan": "API Add-ons",
+      "amount": 1250.00,
+      "status": "Completed",
+      "date": "2026-08-21",
+      "paymentMethod": "Credit Card (Mastercard •••• 8821)",
+      "region": "Asia-Pacific",
+      "avatar": "HA"
+    },
+    {
+      "id": "TXN-8087",
+      "customer": "Nordic Stream Media",
+      "contactEmail": "invoices@nordicstream.se",
+      "plan": "Pro Tier",
+      "amount": 890.00,
+      "status": "Failed",
+      "date": "2026-08-20",
+      "paymentMethod": "Credit Card (Visa •••• 1109)",
+      "region": "Europe",
+      "avatar": "NS"
+    },
+    {
+      "id": "TXN-8086",
+      "customer": "Vanguard Biotech",
+      "contactEmail": "ops@vanguardbiotech.com",
+      "plan": "Consulting",
+      "amount": 3500.00,
+      "status": "Completed",
+      "date": "2026-08-20",
+      "paymentMethod": "Wire Transfer",
+      "region": "North America",
+      "avatar": "VB"
+    },
+    {
+      "id": "TXN-8085",
+      "customer": "Kuroshio Fintech",
+      "contactEmail": "admin@kuroshio-pay.jp",
+      "plan": "Enterprise SaaS",
+      "amount": 6200.00,
+      "status": "Completed",
+      "date": "2026-08-19",
+      "paymentMethod": "Corporate Card",
+      "region": "Asia-Pacific",
+      "avatar": "KF"
+    },
+    {
+      "id": "TXN-8084",
+      "customer": "Solaris Energy Grid",
+      "contactEmail": "solar-fin@solarisenergy.de",
+      "plan": "Pro Tier",
+      "amount": 890.00,
+      "status": "Pending",
+      "date": "2026-08-19",
+      "paymentMethod": "SEPA Direct",
+      "region": "Europe",
+      "avatar": "SE"
+    },
+    {
+      "id": "TXN-8083",
+      "customer": "EchoWave Audio Tech",
+      "contactEmail": "pay@echowave.io",
+      "plan": "API Add-ons",
+      "amount": 650.00,
+      "status": "Completed",
+      "date": "2026-08-18",
+      "paymentMethod": "PayPal Business",
+      "region": "North America",
+      "avatar": "EW"
+    },
+    {
+      "id": "TXN-8082",
+      "customer": "Crestline Robotics",
+      "contactEmail": "procure@crestlinerobotics.com",
+      "plan": "Enterprise SaaS",
+      "amount": 4800.00,
+      "status": "Completed",
+      "date": "2026-08-18",
+      "paymentMethod": "Wire Transfer",
+      "region": "North America",
+      "avatar": "CR"
+    },
+    {
+      "id": "TXN-8081",
+      "customer": "Zephyr Cloud Systems",
+      "contactEmail": "zephyr-billing@cloud.net",
+      "plan": "Pro Tier",
+      "amount": 890.00,
+      "status": "Completed",
+      "date": "2026-08-17",
+      "paymentMethod": "Credit Card (Amex •••• 3004)",
+      "region": "Latin America",
+      "avatar": "ZC"
+    },
+    {
+      "id": "TXN-8080",
+      "customer": "Nexus Horizon Games",
+      "contactEmail": "finance@nexushorizongames.co.uk",
+      "plan": "API Add-ons",
+      "amount": 2100.00,
+      "status": "Failed",
+      "date": "2026-08-17",
+      "paymentMethod": "Credit Card (Visa •••• 9920)",
+      "region": "Europe",
+      "avatar": "NH"
+    },
+    {
+      "id": "TXN-8079",
+      "customer": "TerraFlora Agritech",
+      "contactEmail": "accounts@terraflora.com.au",
+      "plan": "Consulting",
+      "amount": 2800.00,
+      "status": "Completed",
+      "date": "2026-08-16",
+      "paymentMethod": "Wire Transfer",
+      "region": "Asia-Pacific",
+      "avatar": "TA"
+    },
+    {
+      "id": "TXN-8078",
+      "customer": "Vertex Cryptography",
+      "contactEmail": "treasury@vertexcrypto.org",
+      "plan": "Enterprise SaaS",
+      "amount": 7500.00,
+      "status": "Completed",
+      "date": "2026-08-15",
+      "paymentMethod": "Corporate Card",
+      "region": "North America",
+      "avatar": "VC"
+    },
+    {
+      "id": "TXN-8077",
+      "customer": "BlueMarble GIS",
+      "contactEmail": "maps-admin@bluemarblegis.ch",
+      "plan": "Pro Tier",
+      "amount": 890.00,
+      "status": "Pending",
+      "date": "2026-08-15",
+      "paymentMethod": "Bank Transfer",
+      "region": "Europe",
+      "avatar": "BM"
+    }
+  ]
+}

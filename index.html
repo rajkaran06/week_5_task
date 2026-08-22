@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaPulse Analytics — Modern Interactive SaaS Dashboard</title>
+  <meta name="description" content="NovaPulse is a modern, responsive, accessible interactive business intelligence dashboard featuring real-time data filtering, dynamic visualizations, and sleek UI controls.">
+
+  <!-- Google Fonts: Inter & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Chart.js Visualization Engine -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <!-- App & Charts Logic -->
+  <script src="js/charts.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <!-- Accessible Skip to Content -->
+  <a href="#main-content" class="skip-link">Skip to main dashboard</a>
+
+  <!-- App Header & Navigation -->
+  <header class="app-header" role="banner">
+    <div class="header-container">
+      <div class="brand-section">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </div>
+        <div class="brand-title">
+          NovaPulse
+          <span class="brand-badge">v2.4 Pro</span>
+        </div>
+      </div>
+
+      <!-- Global Search -->
+      <div class="search-box" role="search">
+        <svg class="search-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input 
+          type="search" 
+          id="globalSearchInput" 
+          class="search-input" 
+          placeholder="Quick search transactions, clients, or plans..."
+          aria-label="Search all dashboard records"
+        >
+        <span class="search-shortcut" aria-hidden="true">Ctrl K</span>
+      </div>
+
+      <!-- Header Controls -->
+      <div class="header-actions">
+        <!-- Live stream status badge -->
+        <div class="live-indicator-wrapper" id="liveBadge" title="System feed active">
+          <span class="live-pulse" aria-hidden="true"></span>
+          <span>Live Feed</span>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button id="themeToggleBtn" class="action-btn" aria-label="Toggle dark or light theme" title="Toggle Theme">
+          <span id="themeIcon" aria-hidden="true">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </span>
+        </button>
+
+        <!-- User Profile Avatar -->
+        <div class="user-profile">
+          <div class="user-avatar" title="Signed in as Admin">RK</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Wrapper -->
+  <main id="main-content" class="main-wrapper" role="main">
+    
+    <!-- Title & Action Bar -->
+    <section class="page-title-row" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title" class="page-heading">Executive Revenue & Ops Dashboard</h1>
+        <p class="page-subtitle">Real-time performance metrics, customer subscriptions, and telemetry overview.</p>
+      </div>
+
+      <div class="control-bar">
+        <label for="dateRangeSelect" class="sr-only">Timeframe Selection</label>
+        <select id="dateRangeSelect" class="date-range-select" aria-label="Select trend timeframe">
+          <option value="7D">Past 7 Days</option>
+          <option value="30D">Past 30 Days</option>
+          <option value="90D">Past 90 Days</option>
+        </select>
+
+        <button id="liveStreamToggle" class="btn-secondary" aria-label="Toggle simulated live event stream">
+          Simulate Live Stream
+        </button>
+
+        <button id="refreshDataBtn" class="btn-secondary" aria-label="Refresh dashboard data">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <polyline points="1 20 1 14 7 14"></polyline>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+          </svg>
+          Refresh
+        </button>
+      </div>
+    </section>
+
+    <!-- KPI Summary Cards Grid -->
+    <section aria-label="Key Performance Indicators">
+      <div id="kpiContainer" class="kpi-grid">
+        <!-- Rendered dynamically via app.js -->
+        <div class="kpi-card">
+          <div class="kpi-header"><span class="kpi-title">Loading metrics...</span></div>
+          <div class="kpi-value-container"><span class="kpi-value">--</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Visualizations Grid -->
+    <section class="charts-grid" aria-label="Analytics Visualizations">
+      <!-- Main Trend Area Chart -->
+      <article class="chart-card">
+        <div class="chart-card-header">
+          <div>
+            <h2 class="chart-title">Growth & Performance Trends</h2>
+            <p class="chart-subtitle">Dynamic time-series telemetry analysis</p>
+          </div>
+          <div class="chart-controls" role="group" aria-label="Chart metric selector">
+            <button class="chart-toggle-btn active" data-chart-metric="revenue" aria-pressed="true">Revenue</button>
+            <button class="chart-toggle-btn" data-chart-metric="users" aria-pressed="false">Users</button>
+            <button class="chart-toggle-btn" data-chart-metric="transactions" aria-pressed="false">Txns</button>
+          </div>
+        </div>
+        <div class="chart-canvas-container">
+          <canvas id="trendChartCanvas" aria-label="Line chart showing performance trend" role="img"></canvas>
+        </div>
+      </article>
+
+      <!-- Category Breakdown Doughnut Chart -->
+      <article class="chart-card">
+        <div class="chart-card-header">
+          <div>
+            <h2 class="chart-title">Revenue by Tier</h2>
+            <p class="chart-subtitle">Subscription plan distribution</p>
+          </div>
+        </div>
+        <div class="chart-canvas-container">
+          <canvas id="categoryChartCanvas" aria-label="Donut chart showing revenue breakdown by category" role="img"></canvas>
+        </div>
+      </article>
+    </section>
+
+    <!-- Secondary Visualizations & Split Section -->
+    <div class="dashboard-split-layout">
+      
+      <!-- Interactive Data Table Card -->
+      <section class="table-card" aria-labelledby="table-heading">
+        <!-- Table Toolbar -->
+        <div class="table-toolbar">
+          <div class="toolbar-top">
+            <h2 id="table-heading" class="toolbar-title">
+              Recent Transactions & Contracts
+              <span id="tableCountBadge" class="badge-count">15 records</span>
+            </h2>
+
+            <div style="display: flex; gap: 8px;">
+              <button id="exportCsvBtn" class="btn-secondary" aria-label="Export table data as CSV">
+                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                Export CSV
+              </button>
+              <button id="exportJsonBtn" class="btn-secondary" aria-label="Export table data as JSON">
+                Export JSON
+              </button>
+            </div>
+          </div>
+
+          <!-- Multi-filter bar -->
+          <div class="toolbar-filters">
+            <div class="filter-input-wrap">
+              <svg class="filter-icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input 
+                type="text" 
+                id="tableSearchInput" 
+                class="filter-input" 
+                placeholder="Filter by customer, ID, or plan..."
+                aria-label="Filter transactions table"
+              >
+            </div>
+
+            <select id="tableStatusFilter" class="filter-select" aria-label="Filter by transaction status">
+              <option value="all">All Statuses</option>
+              <option value="completed">Completed</option>
+              <option value="pending">Pending</option>
+              <option value="failed">Failed</option>
+            </select>
+
+            <select id="tablePlanFilter" class="filter-select" aria-label="Filter by subscription plan">
+              <option value="all">All Plans</option>
+            </select>
+
+            <button id="tableResetFiltersBtn" class="btn-secondary" aria-label="Reset all search filters">
+              Reset Filters
+            </button>
+          </div>
+        </div>
+
+        <!-- Accessible Live Region for Table Updates -->
+        <div id="tableAriaLive" class="sr-only" aria-live="polite">Loading transactions...</div>
+
+        <!-- Responsive Table Container -->
+        <div class="table-responsive">
+          <table class="data-table" role="table">
+            <thead>
+              <tr role="row">
+                <th class="sortable-th" data-sort="customer" scope="col" aria-sort="none">
+                  <span class="th-content">Customer <span class="sort-arrow" aria-hidden="true">▲</span></span>
+                </th>
+                <th class="sortable-th" data-sort="id" scope="col" aria-sort="none">
+                  <span class="th-content">Txn ID <span class="sort-arrow" aria-hidden="true">▲</span></span>
+                </th>
+                <th class="sortable-th" data-sort="plan" scope="col" aria-sort="none">
+                  <span class="th-content">Plan / Service <span class="sort-arrow" aria-hidden="true">▲</span></span>
+                </th>
+                <th class="sortable-th" data-sort="amount" scope="col" aria-sort="none">
+                  <span class="th-content">Amount <span class="sort-arrow" aria-hidden="true">▲</span></span>
+                </th>
+                <th class="sortable-th" data-sort="status" scope="col" aria-sort="none">
+                  <span class="th-content">Status <span class="sort-arrow" aria-hidden="true">▲</span></span>
+                </th>
+                <th class="sortable-th sorted-desc" data-sort="date" scope="col" aria-sort="descending">
+                  <span class="th-content">Date <span class="sort-arrow" aria-hidden="true">▲</span></span>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="transactionsTableBody">
+              <!-- Dynamically populated via app.js -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination Controls -->
+        <div class="table-pagination">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <label for="rowsPerPageSelect" class="pagination-info">Rows per page:</label>
+            <select id="rowsPerPageSelect" class="filter-select" style="padding: 4px 8px; font-size: 0.8rem;">
+              <option value="5" selected>5</option>
+              <option value="10">10</option>
+              <option value="25">25</option>
+            </select>
+          </div>
+
+          <div id="paginationInfo" class="pagination-info">Showing 1–5 of 15 entries</div>
+
+          <div class="pagination-controls">
+            <button id="prevPageBtn" class="page-btn" aria-label="Go to previous page" disabled>Previous</button>
+            <button id="nextPageBtn" class="page-btn" aria-label="Go to next page">Next</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sidebar Column: Activity Feed & Acquisition Channels -->
+      <aside class="activity-card" aria-label="System Activity and Traffic Channels">
+        <div class="activity-header">
+          <h2 class="chart-title">Traffic Channels</h2>
+          <span class="badge-count">Top Sources</span>
+        </div>
+        <div class="chart-canvas-container" style="min-height: 180px;">
+          <canvas id="channelChartCanvas" aria-label="Horizontal bar chart showing visitor count per channel" role="img"></canvas>
+        </div>
+
+        <div class="activity-header" style="margin-top: 10px;">
+          <h2 class="chart-title">Audit Activity Feed</h2>
+          <span class="badge-count">Live Events</span>
+        </div>
+
+        <ul id="activityList" class="activity-list" aria-label="Recent audit log events">
+          <!-- Rendered dynamically -->
+        </ul>
+
+        <!-- System Health Widget -->
+        <div class="health-widget">
+          <div class="health-header">
+            <span class="health-title">Cluster Health (us-east)</span>
+            <span class="health-status-badge">Operational</span>
+          </div>
+          <div class="health-progress-bar" role="progressbar" aria-valuenow="98.4" aria-valuemin="0" aria-valuemax="100" aria-label="Server health percentage">
+            <div class="health-progress-fill"></div>
+          </div>
+          <div class="health-stats">
+            <span>Latency: 28ms</span>
+            <span>Memory: 4.2 / 16 GB</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+  </main>
+
+  <!-- Modal Dialog: Transaction Full Details -->
+  <div id="detailModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalHeading" aria-hidden="true">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 id="modalHeading" class="modal-title">Transaction & Contract Details</h3>
+        <button id="modalCloseBtn" class="modal-close-btn" aria-label="Close modal dialog">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-detail-grid">
+          <div class="detail-item">
+            <span class="detail-label">Customer Organization</span>
+            <span id="modalCustomerName" class="detail-value">--</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Transaction ID</span>
+            <span id="modalTxnId" class="detail-value" style="font-family: var(--font-mono); color: var(--brand-primary);">--</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Amount Billed</span>
+            <span id="modalAmount" class="detail-value" style="font-family: var(--font-mono); font-size: 1.15rem; font-weight: 700;">--</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Payment Status</span>
+            <div id="modalStatus">--</div>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Subscription Tier</span>
+            <span id="modalPlan" class="detail-value">--</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Billing Date</span>
+            <span id="modalDate" class="detail-value">--</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Payment Method</span>
+            <span id="modalPayment" class="detail-value">--</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Client Region</span>
+            <span id="modalRegion" class="detail-value">--</span>
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-label">Contact Email</span>
+          <span id="modalEmail" class="detail-value">--</span>
+        </div>
+
+        <div style="background-color: var(--bg-surface); padding: 12px 14px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); margin-top: 4px;">
+          <span class="detail-label" style="display: block; margin-bottom: 6px;">Audit Security Signature</span>
+          <code style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); word-break: break-all;">
+            SHA256: 9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08
+          </code>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="modalDismissBtn" class="btn-secondary">Close Details</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+</body>
+</html>
